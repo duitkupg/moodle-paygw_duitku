@@ -107,7 +107,7 @@ $paramstring = json_encode($params);
 
 // Initiate data.
 $payable = helper::get_payable($component, $paymentarea, $itemid);
-$signature = md5($merchantcode . $merchantorderid . $apikey);
+$signature = hash_hmac("sha256",$merchantcode . $merchantorderid , $apikey);
 $referenceurl = "{$CFG->wwwroot}/payment/gateway/duitku/reference_check.php?";
 $referenceurl .= $returnparam;
 $minutestomilli = duitku_mathematical_constants::ONE_MINUTE_TO_SECONDS * duitku_mathematical_constants::ONE_SECOND_TO_MILLISECONDS;

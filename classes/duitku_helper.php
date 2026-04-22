@@ -87,7 +87,7 @@ class duitku_helper {
         $curl = new curl();
         $curl->resetopt();
         $url = "{$this->baseurl}/createInvoice";
-        $signature = hash('sha256', $this->merchantcode.$timestamp.$this->apikey);
+        $signature = hash_hmac('sha256', $this->merchantcode.$timestamp , $this->apikey);
 
         $curloptheader = [
             'Content-Type: application/json',
@@ -150,7 +150,7 @@ class duitku_helper {
         require_once($CFG->libdir . '/filelib.php');
 
         $url = "{$this->baseurl}/transactionStatus";
-        $signature = md5($this->merchantcode . $this->merchantorderid . $this->apikey);
+        $signature = hash_hmac("sha256", $this->merchantcode . $this->merchantorderid , $this->apikey);
         $params = [
             'merchantCode' => $this->merchantcode,
             'merchantOrderId' => $this->merchantorderid,
