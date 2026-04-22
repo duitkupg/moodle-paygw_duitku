@@ -70,8 +70,8 @@ $payable = helper::get_payable($component, $paymentarea, $itemid);
 $apikey = $config->apikey;
 $expiryperiod = $config->expiry;
 $environment = $config->environment;
-$params = $merchantcode . $amount . $merchantorderid . $apikey;
-$calcsignature = md5($params);
+$params = $merchantcode . $amount . $merchantorderid;
+$calcsignature = hash_hmac("sha256" , $params , $apikey);
 if ($signature != $calcsignature) {
     throw new Exception('Bad Signature');
 }
